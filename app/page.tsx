@@ -1,101 +1,181 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import Link from "next/link";
+import ServiceCard from "@/components/service-card";
+import CredentialBar from "@/components/credential-bar";
+import { services } from "@/lib/services";
+import { insights } from "@/content/insights";
+
+export const metadata: Metadata = {
+  title: "3B Consulting SARL | Banking Technology Consultancy, Luxembourg",
+  description:
+    "3B Consulting SARL is a boutique banking technology consultancy based in Luxembourg, specialising in Temenos implementation, digital transformation, and IT architecture for EU banks.",
+  openGraph: {
+    title: "3B Consulting SARL | Banking Technology Consultancy, Luxembourg",
+    description:
+      "Senior banking technology practitioners delivering transformation programmes across Luxembourg and the EU.",
+  },
+};
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <>
+      {/* Hero */}
+      <section className="bg-brand-navy min-h-[90vh] flex items-center pt-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+          <div className="max-w-3xl">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl text-white leading-tight mb-6">
+              Banking transformation, delivered by people who&apos;ve done it.
+            </h1>
+            <p className="text-lg text-brand-gold/80 max-w-xl leading-relaxed mb-10">
+              3B Consulting works with banks and financial institutions across
+              Luxembourg and the EU to modernise core systems, redesign
+              operating models, and build fit-for-purpose digital capabilities.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link
+                href="/contact"
+                className="inline-block px-8 py-3.5 bg-brand-gold text-white font-semibold text-sm rounded hover:bg-amber-600 transition-colors text-center"
+              >
+                Talk to us
+              </Link>
+              <Link
+                href="/services"
+                className="inline-block px-8 py-3.5 border border-white/40 text-white font-semibold text-sm rounded hover:border-white hover:bg-white/10 transition-colors text-center"
+              >
+                What we do
+              </Link>
+            </div>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </section>
+
+      {/* Credential bar */}
+      <CredentialBar />
+
+      {/* Services */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-brand-gold text-xs font-medium tracking-widest uppercase mb-3">
+            What we do
+          </p>
+          <h2 className="text-3xl lg:text-4xl text-brand-navy mb-14">
+            Six practice areas. One firm that knows banking end to end.
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {services.map((service) => (
+              <ServiceCard
+                key={service.slug}
+                slug={service.slug}
+                name={service.name}
+                description={service.shortDescription}
+                icon={service.icon}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why 3B */}
+      <section className="py-24 bg-brand-off-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl lg:text-4xl text-brand-navy mb-14">
+            Why a boutique, and why 3B specifically
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
+            <div>
+              <h3 className="text-base font-semibold text-brand-navy mb-3">
+                Practitioner depth, not slides
+              </h3>
+              <p className="text-brand-text-muted text-sm leading-relaxed">
+                Every engagement is led by someone who has held implementation
+                responsibility on live banking programmes. We&apos;ve made the
+                calls that matter, not just advised on them.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-base font-semibold text-brand-navy mb-3">
+                Boutique speed, no bench overhead
+              </h3>
+              <p className="text-brand-text-muted text-sm leading-relaxed">
+                You work directly with the person who sold you the engagement.
+                No junior handoffs, no account management layers, no staff
+                augmentation dressed up as consulting.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-base font-semibold text-brand-navy mb-3">
+                Luxembourg and EU by design
+              </h3>
+              <p className="text-brand-text-muted text-sm leading-relaxed">
+                We understand CSSF expectations, DORA obligations, and the
+                specific pressures facing EU banks. Our frame of reference is
+                Continental Europe, not generic global best practice.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Insights teaser */}
+      <section className="py-24 bg-brand-navy">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-brand-gold text-xs font-medium tracking-widest uppercase mb-3">
+            Insights
+          </p>
+          <h2 className="text-3xl lg:text-4xl text-white mb-12">
+            Perspectives from the field
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            {insights.map((post) => (
+              <div
+                key={post.id}
+                className="border border-brand-gold/30 rounded p-6 flex flex-col bg-brand-navy-light"
+              >
+                <p className="text-white/80 text-sm leading-relaxed flex-1">
+                  &ldquo;{post.excerpt}&rdquo;
+                </p>
+                <div className="mt-5 flex items-center justify-between">
+                  <span className="text-brand-text-muted text-xs">{post.date}</span>
+                  <a
+                    href={post.linkedinUrl}
+                    className="text-brand-gold text-xs font-medium hover:text-amber-400 transition-colors"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Read on LinkedIn →
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="text-center">
+            {/* PLACEHOLDER: add LinkedIn URL */}
+            <a
+              href="#"
+              className="inline-block px-6 py-3 border border-brand-gold text-brand-gold text-sm font-medium hover:bg-brand-gold hover:text-white transition-colors rounded"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Follow on LinkedIn →
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer CTA band */}
+      <section className="py-16 bg-brand-gold">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <h2 className="text-2xl lg:text-3xl text-brand-navy font-serif text-center sm:text-left">
+            Ready to talk about your next transformation?
+          </h2>
+          <Link
+            href="/contact"
+            className="flex-shrink-0 px-8 py-3.5 bg-brand-navy text-white text-sm font-semibold rounded hover:bg-brand-navy-light transition-colors"
+          >
+            Get in touch
+          </Link>
+        </div>
+      </section>
+    </>
   );
 }
